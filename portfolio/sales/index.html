@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Executive Analytics Dashboard</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.3.2/css/flag-icons.min.css">
+
+  <!-- Your existing CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- =========================================================
+       SIDEBAR
+  ========================================================== -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+
+        <div>
+          <div class="brand-title">
+            SupaAnalytics
+          </div>
+
+          <div class="brand-subtitle">
+            Executive Dashboard
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         CUSTOM NAVIGATION
+    ======================================================== -->
+
+    <nav class="sidebar-nav">
+
+      <!-- Trending Insights -->
+      <a
+        class="nav-item active"
+        id="navTrendingBtn"
+        href="javascript:void(0);"
+      >
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Trending Insights</span>
+      </a>
+
+
+      <!-- Statistical Summary -->
+      <a
+        class="nav-item"
+        id="navSummaryBtn"
+        href="javascript:void(0);"
+      >
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Statistical Summary</span>
+      </a>
+
+
+      <!-- Download -->
+      <a
+        class="nav-item"
+        id="navDownloadBtn"
+        href="javascript:void(0);"
+      >
+        <i class="fa-solid fa-file-arrow-down"></i>
+        <span>Download File</span>
+      </a>
+
+
+      <!-- Logout -->
+      <a
+        class="nav-item nav-logout"
+        id="navLogoutBtn"
+        href="javascript:void(0);"
+      >
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Log Out</span>
+      </a>
+
+    </nav>
+
+
+    <!-- =======================================================
+         SIDEBAR FOOTER
+    ======================================================== -->
+
+    <div class="sidebar-footer">
+
+      <div class="status-card">
+
+        <div
+          class="status-dot"
+          id="apiStatusDot"
+        ></div>
+
+        <div>
+
+          <div
+            class="status-text"
+            id="apiStatusText"
+          >
+            Live Supabase REST
+          </div>
+
+          <div
+            class="status-sub"
+            id="lastUpdatedTime"
+          >
+            Updated just now
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- =========================================================
+       MAIN WRAPPER
+  ========================================================== -->
+
+  <div class="main-wrapper">
+
+
+    <!-- =======================================================
+         TOP HEADER
+    ======================================================== -->
+
+    <header class="top-header">
+
+      <div class="header-left">
+
+        <!-- Sidebar Toggle -->
+        <button
+          class="toggle-sidebar-btn"
+          id="sidebarToggleBtn"
+          aria-label="Toggle Sidebar"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+
+        <!-- Dashboard Title -->
+        <h1 class="header-title" id="dynamicCompanyTitle">
+          Executive Analytics Dashboard
+        </h1>
+
+      </div>
+
+
+      <div class="header-right">
+
+        <!-- Refresh -->
+        <button
+          class="icon-btn"
+          id="refreshBtn"
+          title="Refresh Live Supabase Data"
+        >
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+
+        <!-- Theme -->
+        <button
+          class="icon-btn"
+          id="themeToggleBtn"
+          title="Toggle Dark/Light Theme"
+        >
+          <i
+            class="fa-solid fa-moon"
+            id="themeIcon"
+          ></i>
+        </button>
+
+
+        <!-- User Profile -->
+        <div
+          class="user-badge"
+          style="
+            display:flex;
+            align-items:center;
+            gap:0.5rem;
+            background:var(--bg-input);
+            padding:0.4rem 0.8rem;
+            border-radius:var(--radius-full);
+            border:1px solid var(--border-color);
+          "
+        >
+
+          <div
+            style="
+              width:28px;
+              height:28px;
+              border-radius:50%;
+              background:var(--accent-primary);
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              color:#fff;
+              font-size:0.8rem;
+              font-weight:700;
+            "
+          >
+            A
+          </div>
+
+          <span
+            style="
+              font-size:0.85rem;
+              font-weight:600;
+            "
+            id="userProfileName"
+          >
+            Admin User
+          </span>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- =======================================================
+         GLOBAL FILTER TOOLBAR
+    ======================================================== -->
+
+    <div class="filter-toolbar">
+
+
+      <!-- Date Range -->
+      <div class="filter-group">
+
+        <span class="filter-label">
+          Date Range:
+        </span>
+
+        <select
+          id="filterDateRange"
+          class="filter-select"
+        >
+          <option value="ALL">
+            All Time
+          </option>
+
+          <option value="30">
+            Last 30 Days
+          </option>
+
+          <option value="90">
+            Last 90 Days
+          </option>
+
+          <option value="2026">
+            Year 2026
+          </option>
+
+          <option value="2025">
+            Year 2025
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- Country -->
+      <div class="filter-group">
+
+        <span class="filter-label">
+          Country:
+        </span>
+
+        <div class="country-filter-wrapper">
+
+    <span
+        id="countryFlagDisplay"
+        class="country-flag-display"
+    >
+        🌎
+    </span>
+
+    <select id="filterCountry" class="filter-select">
+        <option value="ALL">All Countries</option>
+    </select>
+
+</div>
+
+      </div>
+
+
+      <!-- Destination -->
+      <div class="filter-group">
+
+        <span class="filter-label">
+          Destination:
+        </span>
+
+        <select
+          id="filterDestination"
+          class="filter-select"
+        >
+          <option value="ALL">
+            All Destinations
+          </option>
+        </select>
+
+      </div>
+
+
+      <!-- Category -->
+      <div class="filter-group">
+
+        <span class="filter-label">
+          Category:
+        </span>
+
+        <select
+          id="filterCategory"
+          class="filter-select"
+        >
+
+          <option value="ALL">
+            All Categories
+          </option>
+
+          <option value="eSIM">
+            eSIM
+          </option>
+
+          <option value="Plastic SIM">
+            Plastic SIM
+          </option>
+
+          <option value="Add-Ons & Other">
+            Add-Ons & Other
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- Status -->
+      <div class="filter-group">
+
+        <span class="filter-label">
+          Order Status:
+        </span>
+
+        <select
+          id="filterStatus"
+          class="filter-select"
+        >
+
+          <option value="ALL">
+            All Statuses
+          </option>
+
+          <option value="Delivered">
+            Delivered
+          </option>
+
+          <option value="Processing">
+            Processing
+          </option>
+
+          <option value="Pending">
+            Pending
+          </option>
+
+          <option value="Cancelled">
+            Cancelled
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- Reset -->
+      <button
+        class="reset-filters-btn"
+        id="resetFiltersBtn"
+      >
+        <i class="fa-solid fa-filter-circle-xmark"></i>
+        Reset Filters
+      </button>
+
+    </div>
+
+
+    <!-- =======================================================
+         MAIN DASHBOARD CONTENT
+    ======================================================== -->
+
+    <main
+      class="content-body"
+      id="mainContentBody"
+    >
+
+
+      <!-- =====================================================
+           KPI CARDS
+      ====================================================== -->
+
+      <section class="kpi-grid">
+
+
+        <!-- Users -->
+        <div
+          class="kpi-card kpi-users"
+          data-entity="users"
+        >
+
+          <div class="kpi-info">
+
+            <span class="kpi-label">
+              Total Users
+            </span>
+
+            <span
+              class="kpi-value"
+              id="kpiTotalUsers"
+            >
+              0
+            </span>
+
+            <span class="kpi-subtext">
+              <i class="fa-solid fa-user-check"></i>
+              Registered Accounts
+            </span>
+
+          </div>
+
+          <div class="kpi-icon-wrapper">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+        </div>
+
+
+        <!-- Products -->
+        <div
+          class="kpi-card kpi-products"
+          data-entity="products"
+        >
+
+          <div class="kpi-info">
+
+            <span class="kpi-label">
+              Total Products
+            </span>
+
+            <span
+              class="kpi-value"
+              id="kpiTotalProducts"
+            >
+              0
+            </span>
+
+            <span class="kpi-subtext">
+              <i class="fa-solid fa-boxes-stacked"></i>
+              Catalog Items
+            </span>
+
+          </div>
+
+          <div class="kpi-icon-wrapper">
+            <i class="fa-solid fa-box-open"></i>
+          </div>
+
+        </div>
+
+
+        <!-- Orders -->
+        <div
+          class="kpi-card kpi-orders"
+          data-entity="orders"
+        >
+
+          <div class="kpi-info">
+
+            <span class="kpi-label">
+              Total Orders
+            </span>
+
+            <span
+              class="kpi-value"
+              id="kpiTotalOrders"
+            >
+              0
+            </span>
+
+            <span class="kpi-subtext">
+
+              <i class="fa-solid fa-dollar-sign"></i>
+
+              Rev: $
+
+              <span id="kpiTotalRevenue">
+                0
+              </span>
+
+            </span>
+
+          </div>
+
+          <div class="kpi-icon-wrapper">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+
+        </div>
+
+
+        <!-- Destinations -->
+        <div
+          class="kpi-card kpi-destinations"
+          data-entity="destinations"
+        >
+
+          <div class="kpi-info">
+
+            <span class="kpi-label">
+              Destinations
+            </span>
+
+            <span
+              class="kpi-value"
+              id="kpiTotalDestinations"
+            >
+              0
+            </span>
+
+            <span class="kpi-subtext">
+              <i class="fa-solid fa-earth-americas"></i>
+              Global Network
+            </span>
+
+          </div>
+
+          <div class="kpi-icon-wrapper">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           CHART ROW 1
+      ====================================================== -->
+
+      <section class="charts-grid-2">
+
+
+        <!-- Users by Country -->
+        <div
+          class="chart-card"
+          data-entity="users"
+        >
+
+          <div class="chart-header">
+
+            <div>
+
+              <h3 class="chart-title">
+                Users by Country
+              </h3>
+
+              <span class="chart-subtitle">
+                Users count per country code
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="chart-container">
+
+            <canvas
+              id="chartUsersCountry"
+            ></canvas>
+
+          </div>
+
+        </div>
+
+
+        <!-- Orders Over Time -->
+        <div
+          class="chart-card"
+          data-entity="orders"
+        >
+
+          <div class="chart-header">
+
+            <div>
+
+              <h3 class="chart-title">
+                Orders Over Time
+              </h3>
+
+              <span class="chart-subtitle">
+                Order volume trend line
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="chart-container">
+
+            <canvas
+              id="chartOrdersTime"
+            ></canvas>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           CHART ROW 2
+      ====================================================== -->
+
+      <section class="charts-grid-2">
+
+
+        <!-- Products -->
+        <div
+          class="chart-card"
+          data-entity="products"
+        >
+
+          <div class="chart-header">
+
+            <div>
+
+              <h3 class="chart-title">
+                Products by Category
+              </h3>
+
+              <span class="chart-subtitle">
+                Catalog breakdown by type
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="chart-container">
+
+            <canvas
+              id="chartProductsCategory"
+            ></canvas>
+
+          </div>
+
+        </div>
+
+
+        <!-- Order Status -->
+        <div
+          class="chart-card"
+          data-entity="orders"
+        >
+
+          <div class="chart-header">
+
+            <div>
+
+              <h3 class="chart-title">
+                Order Status Breakdown
+              </h3>
+
+              <span class="chart-subtitle">
+                Fulfillment status proportions
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="chart-container">
+
+            <canvas
+              id="chartOrderStatus"
+            ></canvas>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           CHART ROW 3
+      ====================================================== -->
+
+      <section class="charts-grid-2">
+
+
+        <!-- Monthly Revenue -->
+        <div
+          class="chart-card"
+          data-entity="orders"
+        >
+
+          <div class="chart-header">
+
+            <div>
+
+              <h3 class="chart-title">
+                Monthly Revenue ($)
+              </h3>
+
+              <span class="chart-subtitle">
+                Total sales amount collected per month
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="chart-container">
+
+            <canvas
+              id="chartMonthlyRevenue"
+            ></canvas>
+
+          </div>
+
+        </div>
+
+
+        <!-- Top Destinations -->
+        <div
+          class="chart-card"
+          data-entity="destinations"
+        >
+
+          <div class="chart-header">
+
+            <div>
+
+              <h3 class="chart-title">
+                Top Destinations by Orders
+              </h3>
+
+              <span class="chart-subtitle">
+                Most popular global travel destinations
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="chart-container">
+
+            <canvas
+              id="chartTopDestinations"
+            ></canvas>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           CHART ROW 4
+      ====================================================== -->
+
+      <section class="charts-grid-2">
+
+
+        <!-- Top Customers -->
+        <div
+          class="chart-card"
+          data-entity="orders"
+        >
+
+          <div class="chart-header">
+
+            <div>
+
+              <h3 class="chart-title">
+                Top Customers by Orders
+              </h3>
+
+              <span class="chart-subtitle">
+                Users ranked by highest order volume
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="chart-container">
+
+            <canvas
+              id="chartTopCustomers"
+            ></canvas>
+
+          </div>
+
+        </div>
+
+
+        <!-- Top Products -->
+        <div
+          class="chart-card"
+          data-entity="products"
+        >
+
+          <div class="chart-header">
+
+            <div>
+
+              <h3 class="chart-title">
+                Top Selling Products
+              </h3>
+
+              <span class="chart-subtitle">
+                Products generating highest volume of orders
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="chart-container">
+
+            <canvas
+              id="chartTopProducts"
+            ></canvas>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           ORDERS TABLE
+      ====================================================== -->
+
+      <section class="table-card trending-insights-full" data-entity="orders" id="trendingInsightsSection" >
+
+        <div class="table-header">
+
+          <div>
+
+            <h3 class="chart-title">
+              Recent Orders Data
+            </h3>
+
+            <span class="chart-subtitle">
+              Live relational view connecting orders,
+              users, products & destinations
+            </span>
+
+          </div>
+
+
+          <!-- Search -->
+          <div class="search-input-wrapper">
+
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+            <input
+              type="text"
+              id="tableSearchInput"
+              class="search-input"
+              placeholder="Search order #, user, or product..."
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- Table -->
+        <div class="table-responsive">
+
+          <table
+            class="custom-table"
+            id="ordersDataTable"
+          >
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  Order ID
+                </th>
+
+                <th>
+                  User Name
+                </th>
+
+                <th>
+                  Product Name
+                </th>
+
+                <th>
+                  Destination
+                </th>
+
+                <th>
+                  Amount
+                </th>
+
+                <th>
+                  Order Status
+                </th>
+
+                <th>
+                  Date
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody id="ordersDataTableBody">
+              <!-- Rows inserted by app.js -->
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <!-- Pagination -->
+        <div class="table-footer">
+
+          <span id="tableInfoSpan">
+            Showing 0 of 0 orders
+          </span>
+
+          <div class="pagination-controls">
+
+            <button
+              class="page-btn"
+              id="prevTableBtn"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+              Prev
+            </button>
+
+            <span id="pageIndicatorSpan">
+              Page 1
+            </span>
+
+            <button
+              class="page-btn"
+              id="nextTableBtn"
+            >
+              Next
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- =========================================================
+       LOGOUT MODAL
+  ========================================================== -->
+
+  <div
+    class="modal-overlay"
+    id="logoutModal"
+  >
+
+    <div
+      class="modal-card"
+      style="text-align:center;align-items:center;"
+    >
+
+      <div
+        style="
+          width:60px;
+          height:60px;
+          border-radius:50%;
+          background:rgba(239,68,68,0.15);
+          border:1px solid rgba(239,68,68,0.3);
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          color:var(--accent-danger);
+          font-size:1.8rem;
+          margin-bottom:0.5rem;
+        "
+      >
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+
+      <h3 class="modal-title">
+        Logged Out
+      </h3>
+
+
+      <p
+        style="
+          font-size:0.9rem;
+          color:var(--text-secondary);
+          margin-bottom:1rem;
+        "
+      >
+        You have successfully logged out of
+        SupaAnalytics session.
+      </p>
+
+
+      <button
+        id="reloginBtn"
+        style="
+          background:var(--accent-gradient);
+          border:none;
+          color:#fff;
+          padding:0.7rem 1.5rem;
+          border-radius:var(--radius-md);
+          font-family:inherit;
+          font-weight:600;
+          cursor:pointer;
+        "
+      >
+
+        <i class="fa-solid fa-right-to-bracket"></i>
+
+        Log In Again
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       STATISTICAL SUMMARY MODAL
+  ========================================================== -->
+
+  <div
+    class="modal-overlay"
+    id="summaryModal"
+  >
+
+    <div class="modal-card">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+
+        <div>
+
+          <div class="modal-title">
+
+            <i
+              class="fa-solid fa-chart-pie"
+              style="color:var(--accent-primary);"
+            ></i>
+
+            Statistical Executive Summary
+
+          </div>
+
+        </div>
+
+
+        <!-- IMPORTANT:
+             This ID is for Summary, NOT News -->
+        <button
+          class="close-modal-btn"
+          id="closeSummaryModal"
+        >
+
+          <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- Summary Statistics -->
+      <div class="summary-stats-grid">
+
+
+        <!-- Users -->
+        <div class="summary-item">
+
+          <div class="summary-item-label">
+            Total Users
+          </div>
+
+          <div
+            class="summary-item-val"
+            id="summaryUsersCount"
+          >
+            0
+          </div>
+
+        </div>
+
+
+        <!-- Revenue -->
+        <div class="summary-item">
+
+          <div class="summary-item-label">
+            Total Revenue
+          </div>
+
+          <div
+            class="summary-item-val"
+            id="summaryRevenueVal"
+          >
+            $0.00
+          </div>
+
+        </div>
+
+
+        <!-- Average Order -->
+        <div class="summary-item">
+
+          <div class="summary-item-label">
+            Avg Order Value
+          </div>
+
+          <div
+            class="summary-item-val"
+            id="summaryAvgOrderVal"
+          >
+            $0.00
+          </div>
+
+        </div>
+
+
+        <!-- Top Category -->
+        <div class="summary-item">
+
+          <div class="summary-item-label">
+            Top Category
+          </div>
+
+          <div
+            class="summary-item-val"
+            id="summaryTopCategory"
+          >
+            eSIM
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <p
+        style="
+          font-size:0.85rem;
+          color:var(--text-secondary);
+          line-height:1.5;
+        "
+      >
+        Real-time statistical report calculated from
+        live Supabase REST API records.
+        Filter settings automatically adjust these metrics.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       TRENDING INSIGHTS MODAL
+  ========================================================== -->
+
+  <div
+    class="modal-overlay"
+    id="newsModal"
+  >
+
+    <div class="modal-card" style="
+        width: min(900px, 90vw);
+        max-width: 900px;
+        box-sizing: border-box;
+        ">
+
+
+      <!-- Trending Header -->
+      <div class="modal-header">
+
+        <div>
+
+          <div class="modal-title">
+
+            <i
+              class="fa-solid fa-chart-line"
+              style="color:var(--accent-primary);"
+            ></i>
+
+            Trending Insights
+
+          </div>
+
+
+          <div class="chart-subtitle">
+
+            Insights generated from your Supabase data
+
+          </div>
+
+        </div>
+
+
+        <!-- IMPORTANT:
+             This ID is ONLY for Trending -->
+        <button
+          class="close-modal-btn"
+          id="closeNewsModal"
+        >
+
+          <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- Trending Data Container -->
+      <div
+        id="newsContainer"
+        style="
+          display:flex;
+          flex-direction: column;
+          width: 100%;
+          box-sizing: border-box;
+          gap:1rem;
+        ">
+
+        <p style="color:var(--text-muted);">
+          Loading trending insights...
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+
+  <div
+    class="toast-container"
+    id="toastContainer"
+  ></div>
+
+
+  <!-- =========================================================
+       CHART.JS
+  ========================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+  <!-- =========================================================
+       YOUR APP JAVASCRIPT
+  ========================================================== -->
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>

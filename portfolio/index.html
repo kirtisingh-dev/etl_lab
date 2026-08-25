@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Portfolio of a B.Tech Computer Science student and developer."
+    >
+
+    <title>My Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         MOBILE OVERLAY
+    =========================================== -->
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+
+            <!-- Profile -->
+            <div class="profile-mini">
+
+                <div class="profile-avatar">
+                    <span>KS</span>
+                </div>
+
+                <div class="profile-info">
+                    <h2 id="sidebarName">KIRTI SINGH</h2>
+                    <span>B.Tech Computer Science</span>
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-label">MAIN</p>
+
+                <a href="#overview" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="#about" class="nav-link">
+                    <i class="fa-solid fa-user"></i>
+                    <span>About</span>
+                </a>
+
+                <a href="#projects" class="nav-link">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Projects</span>
+                </a>
+
+                <a href="#skills" class="nav-link">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Skills</span>
+                </a>
+
+                <p class="nav-label">PROFILE</p>
+
+                <a href="#education" class="nav-link">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Education</span>
+                </a>
+
+                <a href="#achievements" class="nav-link">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Achievements</span>
+                </a>
+
+                <a href="#certifications" class="nav-link">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certifications</span>
+                </a>
+
+                <a href="#resume" class="nav-link">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Resume</span>
+                </a>
+
+                <p class="nav-label">CONNECT</p>
+
+                <a href="#contact" class="nav-link">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        <!-- Sidebar Bottom -->
+
+        <div class="sidebar-bottom">
+
+            <div class="availability">
+
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>Available</strong>
+                    <small>for opportunities</small>
+                </div>
+
+            </div>
+
+
+            <div class="social-links">
+
+                <a href="#" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+                <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+                <a href="mailto:example@email.com" aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- ======================================
+             TOP BAR
+        ======================================= -->
+
+        <header class="topbar">
+
+            <button
+                class="mobile-menu-btn"
+                id="mobileMenuBtn"
+                aria-label="Open menu"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+
+            <div class="breadcrumb">
+
+                <span>portfolio</span>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                <strong id="currentPage">overview</strong>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    class="icon-btn"
+                    id="themeToggle"
+                    aria-label="Toggle theme"
+                >
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             PAGE CONTENT
+        ======================================= -->
+
+        <div class="page-container">
+
+
+            <!-- ==================================
+                 OVERVIEW
+            =================================== -->
+
+            <section id="overview" class="section hero-section">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <span class="pulse"></span>
+                        B.Tech Computer Science Student
+                    </div>
+
+
+                    <h1>
+                        Hi, I'm
+                        <span id="heroName">KIRTI SINGH</span>.
+                        <br>
+                        I build things with
+                        <span class="accent-text">technology.</span>
+                    </h1>
+
+
+                    <p class="hero-description">
+                        I'm a B.Tech student passionate about software
+                        development, data analytics, databases, and
+                        solving real-world problems through technology.
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fa-solid fa-code"></i>
+                            Explore Projects
+                        </a>
+
+                        <a href="#resume" class="btn btn-secondary">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            Resume
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Developer Terminal -->
+
+                <div class="hero-terminal">
+
+                    <div class="terminal-header">
+
+                        <div class="terminal-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <span>developer_profile</span>
+
+                    </div>
+
+
+                    <div class="terminal-body">
+
+                        <p>
+                            <span class="terminal-green">user</span>
+                            @portfolio:~$
+                        </p>
+
+                        <p class="command">
+                            whoami
+                        </p>
+
+                        <p class="terminal-output">
+                            KIRTI SINGH
+                        </p>
+
+                        <p class="command">
+                            current_focus
+                        </p>
+
+                        <p class="terminal-output">
+                            Software Development
+                        </p>
+
+                        <p class="terminal-output">
+                            Data Analytics
+                        </p>
+
+                        <p class="terminal-output">
+                            Database Systems
+                        </p>
+
+                        <p class="command">
+                            status
+                        </p>
+
+                        <p class="terminal-green">
+                            ● learning & building
+                        </p>
+
+                        <span class="terminal-cursor"></span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 QUICK STATS
+            =================================== -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div>
+                        <span>Education</span>
+                        <strong>B.Tech</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+
+                    <div>
+                        <span>Projects</span>
+                        <strong id="projectCount">06</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <span>Technologies</span>
+                        <strong id="technologyCount">12+</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <span>Location</span>
+                        <strong>India</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 ABOUT
+            =================================== -->
+
+            <section id="about" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">01</span>
+                        <h2>About Me</h2>
+                    </div>
+
+                    <span class="section-label">
+                        profile.md
+                    </span>
+
+                </div>
+
+
+                <div class="about-grid">
+
+                    <div class="about-main card">
+
+                        <span class="card-label">WHO AM I?</span>
+
+                        <h3>
+                            Learning by building.
+                        </h3>
+
+                        <p>
+                            I'm a B.Tech Computer Science student interested
+                            in understanding how technology works and using
+                            that knowledge to create practical solutions.
+                        </p>
+
+                        <p>
+                            My interests include software development,
+                            databases, data analytics, APIs, and
+                            problem solving. I enjoy taking an idea,
+                            breaking it into smaller problems, and
+                            turning it into a working project.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-details card">
+
+                        <div class="detail-row">
+                            <span>Focus</span>
+                            <strong>Development</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Interests</span>
+                            <strong>Data & Technology</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Learning</span>
+                            <strong>Full Stack</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Goal</span>
+                            <strong>Build Real Solutions</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 PROJECTS
+            =================================== -->
+
+            <section id="projects" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">02</span>
+                        <h2>Project Control Center</h2>
+                    </div>
+
+                    <span class="section-label">
+                        projects.json
+                    </span>
+
+                </div>
+
+
+                <!-- Project Controls -->
+
+                <div class="project-controls">
+
+                    <div class="project-filters">
+
+                        <button class="filter-btn active" data-filter="all">
+                            All
+                        </button>
+
+                        <button class="filter-btn" data-filter="web">
+                            Web
+                        </button>
+
+                        <button class="filter-btn" data-filter="data">
+                            Data
+                        </button>
+
+                        <button class="filter-btn" data-filter="python">
+                            Python
+                        </button>
+
+                        <button class="filter-btn" data-filter="database">
+                            Database
+                        </button>
+
+                    </div>
+
+
+                    <div class="project-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="projectSearch"
+                            placeholder="Search projects..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Dynamic Projects -->
+
+                <div
+                    class="projects-grid"
+                    id="projectsGrid"
+                ></div>
+
+
+                <div
+                    class="empty-projects"
+                    id="emptyProjects"
+                    hidden
+                >
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    <h3>No projects found</h3>
+
+                    <p>
+                        Try another search or category.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 SKILLS
+            =================================== -->
+
+            <section id="skills" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">03</span>
+                        <h2>Technology Stack</h2>
+                    </div>
+
+                    <span class="section-label">
+                        tech_stack
+                    </span>
+
+                </div>
+
+
+                <div class="skills-grid">
+
+                    <div class="skill-group card">
+
+                        <div class="skill-group-header">
+
+                            <i class="fa-solid fa-code"></i>
+
+                            <h3>Languages</h3>
+
+                        </div>
+
+                        <div class="skill-tags">
+
+                            <span>Python</span>
+                            <span>Java</span>
+                            <span>C++</span>
+                            <span>JavaScript</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-group card">
+
+                        <div class="skill-group-header">
+
+                            <i class="fa-solid fa-globe"></i>
+
+                            <h3>Web</h3>
+
+                        </div>
+
+                        <div class="skill-tags">
+
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-group card">
+
+                        <div class="skill-group-header">
+
+                            <i class="fa-solid fa-chart-column"></i>
+
+                            <h3>Data</h3>
+
+                        </div>
+
+                        <div class="skill-tags">
+
+                            <span>Pandas</span>
+                            <span>NumPy</span>
+                            <span>Matplotlib</span>
+                            <span>Seaborn</span>
+                            <span>Power BI</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-group card">
+
+                        <div class="skill-group-header">
+
+                            <i class="fa-solid fa-database"></i>
+
+                            <h3>Database</h3>
+
+                        </div>
+
+                        <div class="skill-tags">
+
+                            <span>SQL</span>
+                            <span>PostgreSQL</span>
+                            <span>Supabase</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-group card">
+
+                        <div class="skill-group-header">
+
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                            <h3>Tools</h3>
+
+                        </div>
+
+                        <div class="skill-tags">
+
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>VS Code</span>
+                            <span>Postman</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-group card learning-card">
+
+                        <div class="skill-group-header">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            <h3>Currently Learning</h3>
+
+                        </div>
+
+                        <div class="learning-list">
+
+                            <div class="skill-tags">
+                                <span>Data Structures</span>
+                                <span>Backend Development</span>
+
+                                <span>Advanced JavaScript</span>
+                                
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 LEARNING TERMINAL
+            =================================== -->
+
+            <section class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">04</span>
+                        <h2>Learning Terminal</h2>
+                    </div>
+
+                    <span class="section-label">
+                        terminal
+                    </span>
+
+                </div>
+
+
+                <div class="hero-terminal">
+
+                    <div class="terminal-header">
+
+                        <div class="terminal-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <span>learning_terminal</span>
+
+                    </div>
+
+
+                    <div class="learning-terminal-body">
+
+                        <p>
+                            <span class="terminal-green">$</span>
+                            current_learning
+                        </p>
+
+                        <div class="terminal-list">
+
+                            <span>→ JavaScript</span>
+                            <span>→ SQL</span>
+                            <span>→ Data Structures</span>
+                            <span>→ Backend Development</span>
+
+                        </div>
+
+                        <p>
+                            <span class="terminal-green">$</span>
+                            next_goal
+                        </p>
+
+                        <p class="terminal-highlight">
+                            Build production-ready applications.
+                        </p>
+
+                        <button
+                            class="terminal-btn"
+                            id="terminalRestart"
+                        >
+                            restart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 EDUCATION
+            =================================== -->
+
+            <section id="education" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">05</span>
+                        <h2>Academic Journey</h2>
+                    </div>
+
+                    <span class="section-label">
+                        education.log
+                    </span>
+
+                </div>
+
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <span class="timeline-year">
+                            2024
+                        </span>
+
+                        <div class="timeline-content card">
+
+                            <h3>
+                                Started B.Tech
+                            </h3>
+
+                            <p>
+                                Bachelor of Technology in
+                                Computer Science / Information Technology.
+                            </p>
+
+                            <span>
+                                GLA UNIVERSITY
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <span class="timeline-year">
+                            2025
+                        </span>
+
+                        <div class="timeline-content card">
+
+                            <h3>
+                                Started Building Projects
+                            </h3>
+
+                            <p>
+                                Began applying programming concepts
+                                through practical projects.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <span class="timeline-year">
+                            2026
+                        </span>
+
+                        <div class="timeline-content card">
+
+                            <h3>
+                                Focused on Development & Data
+                            </h3>
+
+                            <p>
+                                Exploring software development,
+                                analytics, databases and APIs.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <span class="timeline-year">
+                            2029
+                        </span>
+
+                        <div class="timeline-content card">
+
+                            <h3>
+                                Expected Graduation
+                            </h3>
+
+                            <p>
+                                Complete B.Tech and begin a
+                                professional technology career.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 ACHIEVEMENTS
+            =================================== -->
+
+            <section id="achievements" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">06</span>
+                        <h2>Achievement Log</h2>
+                    </div>
+
+                    <span class="section-label">
+                        activity.log
+                    </span>
+
+                </div>
+
+
+                <div class="activity-log card">
+
+                    <div class="activity-item">
+
+                        <span class="activity-date">
+                            2026-08
+                        </span>
+
+                        <div>
+                            <i class="fa-solid fa-code"></i>
+                            <p>
+                                Built an interactive analytics dashboard.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <span class="activity-date">
+                            2026-07
+                        </span>
+
+                        <div>
+                            <i class="fa-solid fa-database"></i>
+                            <p>
+                                Worked with SQL, PostgreSQL and Supabase.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <span class="activity-date">
+                            2026-06
+                        </span>
+
+                        <div>
+                            <i class="fa-solid fa-chart-line"></i>
+                            <p>
+                                Explored data analysis and visualization.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 CERTIFICATIONS
+            =================================== -->
+
+            <section id="certifications" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">07</span>
+                        <h2>Certifications</h2>
+                    </div>
+
+                    <span class="section-label">
+                        certificates
+                    </span>
+
+                </div>
+
+
+                <div class="certification-grid">
+
+                    <div class="certificate-card card">
+
+                        <div class="certificate-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="card-label">
+                                CERTIFICATE
+                            </span>
+
+                            <h3>
+                                AZURE-900 FUNDAMENTALS
+                            </h3>
+
+                            <p>
+                                Issued by MICROSOFT
+                            </p>
+
+                            <a href="#" class="text-link">
+                                View Credential
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="certificate-card card">
+
+                        <div class="certificate-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="card-label">
+                                CERTIFICATE
+                            </span>
+
+                            <h3>
+                                AI-900 FUNDAMENTALS
+                            </h3>
+
+                            <p>
+                                Issued by MICROSOFT
+                            </p>
+
+                            <a href="#" class="text-link">
+                                View Credential
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 RESUME
+            =================================== -->
+
+            <section id="resume" class="section">
+
+                <div class="resume-card card">
+
+                    <div>
+
+                        <span class="card-label">
+                            DOCUMENT
+                        </span>
+
+                        <h2>
+                            Want the complete story?
+                        </h2>
+
+                        <p>
+                            Explore my education, projects, skills,
+                            certifications and experience.
+                        </p>
+
+                    </div>
+
+
+                    <div class="resume-actions">
+
+                        <a
+                            href="assets/resume/resume.pdf"
+                            target="_blank"
+                            class="btn btn-secondary"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                            View Resume
+                        </a>
+
+                        <a
+                            href="assets/resume/resume.pdf"
+                            download
+                            class="btn btn-primary"
+                        >
+                            <i class="fa-solid fa-download"></i>
+                            Download
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 CONTACT
+            =================================== -->
+
+            <section id="contact" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">08</span>
+                        <h2>Start a Conversation</h2>
+                    </div>
+
+                    <span class="section-label">
+                        contact
+                    </span>
+
+                </div>
+
+
+                <div class="contact-grid">
+
+                    <div class="contact-info card">
+
+                        <span class="card-label">
+                            LET'S CONNECT
+                        </span>
+
+                        <h2>
+                            Let's build something.
+                        </h2>
+
+                        <p>
+                            Interested in collaboration, internships,
+                            projects, or simply talking about technology?
+                            Feel free to reach out.
+                        </p>
+
+
+                        <div class="contact-links">
+
+                            <a href="mailto:example@email.com">
+
+                                <i class="fa-solid fa-envelope"></i>
+
+                                <div>
+                                    <span>Email</span>
+                                    <strong>
+                                        kirti.singh_cs.aiml25@gla.ac.in
+                                    </strong>
+                                </div>
+
+                            </a>
+
+
+                            <a href="#" target="_blank">
+
+                                <i class="fa-brands fa-github"></i>
+
+                                <div>
+                                    <span>GitHub</span>
+                                    <strong>
+                                        [GITHUB]
+                                    </strong>
+                                </div>
+
+                            </a>
+
+
+                            <a href="#" target="_blank">
+
+                                <i class="fa-brands fa-linkedin"></i>
+
+                                <div>
+                                    <span>LinkedIn</span>
+                                    <strong>
+                                        [LINKEDIN]
+                                    </strong>
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        class="contact-form card"
+                        id="contactForm"
+                    >
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Your name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="you@example.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                Message
+                            </label>
+
+                            <textarea
+                                id="message"
+                                rows="5"
+                                placeholder="Write your message..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary submit-btn"
+                        >
+                            Send Message
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+        <!-- ======================================
+             FOOTER
+        ======================================= -->
+
+        <footer class="footer">
+
+            <div>
+
+                <strong>KIRTI SINGH</strong>
+
+                <span>
+                    B.Tech Student • Developer • Learner
+                </span>
+
+            </div>
+
+
+            <button
+                class="back-to-top"
+                id="backToTop"
+            >
+                Back to top
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="js/data.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
